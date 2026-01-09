@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <title>Chinelo | Data Scientist & ML Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinelo Ume | AI Engineer — ML, NLP, GenAI</title>
+  <meta name="description" content="Chinelo Ume — AI Engineer building production-grade NLP and GenAI systems: extraction, summarization, routing, evaluation, and deployment." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -12,444 +14,553 @@
       theme: {
         extend: {
           colors: {
-            primary: '#4f46e5',
-            darkBg: '#020617'
+            ink: {
+              50:  '#f5f7fb',
+              100: '#e9eef9',
+              200: '#cfdaf2',
+              300: '#a9bde7',
+              400: '#7b98d7',
+              500: '#5677c8',
+              600: '#3d5cad',
+              700: '#2f4686',
+              800: '#23345f',
+              900: '#182542'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(16,24,40,.08)',
+            crisp: '0 1px 2px rgba(16,24,40,.06), 0 12px 24px rgba(16,24,40,.08)'
           }
         }
       }
     }
   </script>
+
+  <!-- Single-file CSS (works with Tailwind CDN; no @apply needed) -->
+  <style>
+    :root { color-scheme: light; }
+
+    /* Shadows aligned with your Tailwind config */
+    .shadow-soft { box-shadow: 0 10px 30px rgba(16,24,40,.08); }
+    .shadow-crisp { box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 24px rgba(16,24,40,.08); }
+
+    /* Professional light theme utility layer on top of Tailwind */
+    .btn{
+      display:inline-flex; align-items:center; gap:.5rem;
+      border-radius: .75rem; /* rounded-xl */
+      padding:.5rem 1rem; /* px-4 py-2 */
+      font-size:.875rem; line-height:1.25rem; /* text-sm */
+      font-weight:600; /* font-semibold */
+      border:1px solid rgb(226 232 240); /* border-slate-200 */
+      background:#fff;
+      color: rgb(30 41 59); /* text-slate-800 */
+      transition: background-color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 10px 30px rgba(16,24,40,.08); /* shadow-soft */
+      text-decoration:none;
+    }
+    .btn:hover{ background: rgb(248 250 252); /* slate-50 */ }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn-primary{
+      background:#182542; /* ink-900 */
+      border-color:#182542;
+      color:#fff;
+      box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 24px rgba(16,24,40,.08);
+    }
+    .btn-primary:hover{ background:#23345f; /* ink-800 */ }
+
+    .btn-secondary{
+      background:#fff;
+      color: rgb(30 41 59);
+      border-color: rgb(226 232 240);
+    }
+    .btn-secondary:hover{ border-color: rgb(203 213 225); /* slate-300 */ }
+
+    .card{
+      border-radius: 1.5rem; /* ~rounded-3xl */
+      border:1px solid rgb(226 232 240);
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 24px rgba(16,24,40,.08);
+    }
+
+    .tile{
+      border-radius: 1rem; /* rounded-2xl */
+      border:1px solid rgb(226 232 240);
+      background: rgba(255,255,255,.7);
+      padding: 1.25rem; /* p-5 */
+      box-shadow: 0 10px 30px rgba(16,24,40,.08);
+    }
+
+    .chip{
+      display:inline-flex; align-items:center;
+      border-radius:9999px;
+      border:1px solid rgb(226 232 240);
+      background:#fff;
+      padding:.25rem .75rem;
+      font-size:.75rem; line-height:1rem;
+      font-weight:500;
+      color: rgb(51 65 85); /* slate-700 */
+    }
+
+    .stat{
+      border-radius: 1rem;
+      border:1px solid rgb(226 232 240);
+      background: rgba(255,255,255,.8);
+      padding: 1rem 1.25rem; /* px-5 py-4 */
+      box-shadow: 0 10px 30px rgba(16,24,40,.08);
+    }
+    .stat-k{ font-size:.75rem; line-height:1rem; color: rgb(100 116 139); font-weight:600; letter-spacing:.02em; }
+    .stat-v{ margin-top:.25rem; font-weight:700; color: rgb(15 23 42); }
+
+    .badge{
+      display:inline-flex; align-items:center;
+      border-radius:9999px;
+      background: rgb(236 253 245); /* emerald-50 */
+      color: rgb(4 120 87); /* emerald-700 */
+      border:1px solid rgb(167 243 208); /* emerald-200 */
+      padding:.25rem .75rem;
+      font-size:.75rem; line-height:1rem;
+      font-weight:700;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center;
+      border-radius:9999px;
+      background: rgb(241 245 249); /* slate-100 */
+      color: rgb(51 65 85); /* slate-700 */
+      border:1px solid rgb(226 232 240); /* slate-200 */
+      padding:.25rem .75rem;
+      font-size:.75rem; line-height:1rem;
+      font-weight:700;
+    }
+
+    .row{ display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .row-k{ color: rgb(100 116 139); }
+    .row-v{ color: rgb(15 23 42); font-weight:600; }
+    .link{ color:#2f4686; text-decoration:none; }
+    .link:hover{ text-decoration: underline; text-underline-offset:4px; }
+
+    .kpi{
+      border-radius: 1rem;
+      border:1px solid rgb(226 232 240);
+      background: rgba(255,255,255,.7);
+      padding: 1.25rem;
+      box-shadow: 0 10px 30px rgba(16,24,40,.08);
+    }
+    .kpi-k{ font-size:.75rem; line-height:1rem; color: rgb(100 116 139); font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+    .kpi-v{ margin-top:.25rem; font-size:1.125rem; line-height:1.75rem; font-weight:800; color: rgb(15 23 42); }
+    .kpi-s{ margin-top:.5rem; font-size:.875rem; line-height:1.25rem; color: rgb(51 65 85); }
+
+    /* Better focus visibility */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid rgba(86,119,200,.45);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+  </style>
 </head>
 
-<body class="bg-slate-950 text-slate-100 scroll-smooth">
-  <!-- Page Wrapper -->
-  <div class="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
-
-    <!-- Navbar -->
-    <header class="sticky top-0 z-50 backdrop-blur bg-slate-950/70 border-b border-slate-800">
-      <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary font-bold">
-            C
-          </div>
-          <span class="font-semibold tracking-tight text-slate-50">Chinelo</span>
-        </div>
-
-        <div class="hidden md:flex gap-6 text-sm text-slate-300">
-          <a href="#about" class="hover:text-primary transition">About</a>
-          <a href="#skills" class="hover:text-primary transition">Skills</a>
-          <a href="#experience" class="hover:text-primary transition">Experience</a>
-          <a href="#projects" class="hover:text-primary transition">Projects</a>
-          <a href="#education" class="hover:text-primary transition">Education</a>
-          <a href="#contact" class="hover:text-primary transition">Contact</a>
-        </div>
-
-        <a href="#contact"
-          class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-primary text-white hover:bg-indigo-600 transition">
-          Let’s Connect
-        </a>
-      </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="about" class="max-w-6xl mx-auto px-4 pt-12 pb-16 md:pt-20 md:pb-24">
-      <div class="grid md:grid-cols-2 gap-10 items-center">
-        <!-- Left -->
-        <div>
-          <p class="text-xs uppercase tracking-[0.2em] text-primary mb-4">Data Scientist • ML Engineer</p>
-          <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-slate-50 mb-4">
-            Hi, I’m <span class="text-primary">Chinelo</span>, I build
-            <span class="underline decoration-primary/70 decoration-2">data-driven solutions</span>
-            with ML & NLP.
-          </h1>
-          <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
-            Results-driven Data Scientist and Machine Learning Engineer with hands-on experience in
-            predictive modeling, NLP applications, and time series forecasting.
-            Passionate about transforming complex datasets into actionable insights and deploying
-            models that solve real-world problems.
-          </p>
-
-          <!-- Location + availability -->
-          <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm text-slate-300 mb-6">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700">
-              📍 Ontario, Canada
-            </span>
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700">
-              ✅ Remote & On-site
-            </span>
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700">
-              💬 English (Fluent)
-            </span>
-          </div>
-
-          <!-- Contact + social -->
-          <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800">
-              ✉️ <a href="mailto:youremail@example.com" class="hover:text-primary transition"> Kemdiwealth@gmail.com</a>
-            </span>
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800">
-              📱 <span>+1 (519) 671-6005</span>
-            </span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 mt-5 text-sm">
-            <a href="www.linkedin.com/in/chinelo-ume-a4485b250" target="_blank"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-700 hover:border-primary hover:text-primary transition">
-              <span>LinkedIn</span> ↗
-            </a>
-            <a href="https://github.com/NeloUme" target="_blank"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-700 hover:border-primary hover:text-primary transition">
-              <span>GitHub</span> ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Right / Highlight card -->
-        <div class="relative">
-          <div
-            class="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900/80 via-slate-900 to-slate-950/80 p-6 md:p-8 shadow-xl shadow-indigo-900/20">
-            <p class="text-xs uppercase tracking-[0.2em] text-slate-400 mb-3">
-              Snapshot
-            </p>
-            <ul class="space-y-3 text-sm text-slate-200">
-              <li class="flex items-start gap-3">
-                <span class="mt-1 text-primary">●</span>
-                <span>Hands-on experience in <span class="font-medium">predictive modeling, NLP, and time series
-                    forecasting</span>.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1 text-primary">●</span>
-                <span>Strong in <span class="font-medium">Python, SQL, deep learning</span>, and model deployment.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1 text-primary">●</span>
-                <span>Delivered <span class="font-medium">remote ML projects</span> with measurable impact in fast-paced
-                  environments.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1 text-primary">●</span>
-                <span>Interested in <span class="font-medium">AI for Social Good, NLP research, and data-driven decision
-                    making</span>.</span>
-              </li>
-            </ul>
-
-            <!-- Small stat cards -->
-            <div class="grid grid-cols-3 gap-3 mt-6 text-center text-xs">
-              <div class="rounded-2xl bg-slate-900/70 border border-slate-800 px-3 py-3">
-                <div class="text-lg font-semibold text-primary">15%</div>
-                <div class="text-slate-400 mt-1">Forecast Accuracy<br />Improvement</div>
-              </div>
-              <div class="rounded-2xl bg-slate-900/70 border border-slate-800 px-3 py-3">
-                <div class="text-lg font-semibold text-primary">ML</div>
-                <div class="text-slate-400 mt-1">Models Deployed<br />to Production</div>
-              </div>
-              <div class="rounded-2xl bg-slate-900/70 border border-slate-800 px-3 py-3">
-                <div class="text-lg font-semibold text-primary">NLP</div>
-                <div class="text-slate-400 mt-1">Sentiment &<br />Text Analytics</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Accent glow -->
-          <div
-            class="absolute -top-10 -right-6 w-40 h-40 rounded-full bg-primary/20 blur-3xl pointer-events-none">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="max-w-6xl mx-auto px-4 py-12 md:py-16 border-t border-slate-800/60">
-      <div class="flex items-center justify-between gap-4 mb-8">
-        <h2 class="text-xl md:text-2xl font-semibold text-slate-50">Technical Skills</h2>
-        <p class="text-xs md:text-sm text-slate-400">Tools I use to build and deploy ML solutions</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Programming & Tools -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
-          <h3 class="text-sm font-semibold text-slate-100 mb-3">Programming & Tools</h3>
-          <p class="text-xs text-slate-300 mb-3">
-            Python (Pandas, NumPy, Scikit-learn, TensorFlow), R, SQL, Git, Docker,
-            Jupyter Notebooks, Streamlit, Azure ML
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Python</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">SQL</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">TensorFlow</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Docker</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Azure ML</span>
-          </div>
-        </div>
-
-        <!-- Machine Learning & AI -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
-          <h3 class="text-sm font-semibold text-slate-100 mb-3">Machine Learning & AI</h3>
-          <p class="text-xs text-slate-300 mb-3">
-            Supervised & Unsupervised Learning, Deep Learning, NLP (text classification,
-            sentiment analysis, text summarization), Time Series Forecasting
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">NLP</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Deep Learning</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Time Series</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Classification</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Regression</span>
-          </div>
-        </div>
-
-        <!-- Visualization & Other -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
-          <h3 class="text-sm font-semibold text-slate-100 mb-3">Visualization & Other</h3>
-          <p class="text-xs text-slate-300 mb-3">
-            Matplotlib, Seaborn, Plotly, Tableau, Power BI, Data Cleaning, Feature Engineering,
-            Model Deployment, Cloud Platforms (Azure, AWS)
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Plotly</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Tableau</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Power BI</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Feature Engineering</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Model Deployment</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="max-w-6xl mx-auto px-4 py-12 md:py-16 border-t border-slate-800/60">
-      <div class="flex items-center justify-between gap-4 mb-8">
-        <h2 class="text-xl md:text-2xl font-semibold text-slate-50">Professional Experience</h2>
-        <span class="text-xs md:text-sm text-slate-400">Real-world impact with ML & Data Science</span>
-      </div>
-
-      <div class="grid md:grid-cols-[0.5fr,1.5fr] gap-6 md:gap-10 items-start">
-        <!-- Company / Dates -->
-        <div class="space-y-2">
-          <h3 class="text-sm font-semibold text-slate-100">SotzAcademy (Remote)</h3>
-          <p class="text-xs text-slate-400">Data Scientist &amp; Machine Learning Intern</p>
-          <p class="text-xs text-primary font-medium">Jan 2024 – Present</p>
-        </div>
-
-        <!-- Details -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 space-y-3 text-sm text-slate-200">
-          <p>Highlights:</p>
-          <ul class="space-y-2 text-xs md:text-sm text-slate-300">
-            <li>• Developed and deployed ML models for predictive analytics, improving forecast accuracy by
-              <span class="font-semibold">15%</span>.
-            </li>
-            <li>• Designed end-to-end NLP pipelines for sentiment analysis and text classification tasks.</li>
-            <li>• Performed data cleaning, preprocessing, and feature engineering on large datasets using Python and SQL.</li>
-            <li>• Built interactive dashboards with Plotly and Streamlit to communicate insights to stakeholders.</li>
-            <li>• Collaborated with cross-functional teams in a remote setting to deliver solutions on time.</li>
-            <li>• Documented workflows and results to ensure reproducibility and knowledge sharing.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="max-w-6xl mx-auto px-4 py-12 md:py-16 border-t border-slate-800/60">
-      <div class="flex items-center justify-between gap-4 mb-8">
-        <h2 class="text-xl md:text-2xl font-semibold text-slate-50">Projects</h2>
-        <p class="text-xs md:text-sm text-slate-400">Selected work in ML, NLP & forecasting</p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Project Card -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 hover:border-primary/70 transition">
-          <h3 class="text-sm font-semibold text-slate-100 mb-1">House Price Prediction</h3>
-          <p class="text-xs text-slate-400 mb-3">Regression • Feature Engineering • Hyperparameter Tuning</p>
-          <p class="text-xs md:text-sm text-slate-300 mb-3">
-            Built regression models to predict housing prices using historical and economic data.
-            Applied feature engineering, normalization, and hyperparameter tuning to improve model accuracy.
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Regression</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Scikit-learn</span>
-          </div>
-        </div>
-
-        <!-- Project Card -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 hover:border-primary/70 transition">
-          <h3 class="text-sm font-semibold text-slate-100 mb-1">Loan Eligibility Prediction</h3>
-          <p class="text-xs text-slate-400 mb-3">Classification • Data Preprocessing</p>
-          <p class="text-xs md:text-sm text-slate-300 mb-3">
-            Developed a classification model to determine loan approval using customer demographics
-            and financial history. Implemented data preprocessing, missing value handling, and
-            one-hot encoding to prepare data for modeling.
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Classification</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Data Cleaning</span>
-          </div>
-        </div>
-
-        <!-- Project Card -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 hover:border-primary/70 transition">
-          <h3 class="text-sm font-semibold text-slate-100 mb-1">Sales Time Series Forecasting</h3>
-          <p class="text-xs text-slate-400 mb-3">Time Series • ARIMA • LSTM</p>
-          <p class="text-xs md:text-sm text-slate-300 mb-3">
-            Designed ARIMA and LSTM models to forecast sales trends and support inventory planning.
-            Visualized predictions in interactive dashboards to improve management decision-making.
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">ARIMA</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">LSTM</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Forecasting</span>
-          </div>
-        </div>
-
-        <!-- Project Card -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 hover:border-primary/70 transition">
-          <h3 class="text-sm font-semibold text-slate-100 mb-1">Hospital Sentiment Analysis</h3>
-          <p class="text-xs text-slate-400 mb-3">NLP • Sentiment Analysis</p>
-          <p class="text-xs md:text-sm text-slate-300 mb-3">
-            Performed NLP-based sentiment analysis on patient reviews to assess hospital service quality.
-            Implemented text preprocessing, tokenization, and classifier models for accurate sentiment scoring.
-          </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-slate-200">
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">NLP</span>
-            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-slate-700">Sentiment Analysis</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Certifications -->
-    <section id="education" class="max-w-6xl mx-auto px-4 py-12 md:py-16 border-t border-slate-800/60">
-      <div class="flex items-center justify-between gap-4 mb-8">
-        <h2 class="text-xl md:text-2xl font-semibold text-slate-50">Education & Certifications</h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-       <!-- Education -->
-<div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
-  <h3 class="text-sm font-semibold text-slate-100 mb-2">Education</h3>
-
-  <!-- Georgian College -->
-  <p class="text-xs md:text-sm text-slate-200 mb-4">
-    Postgraduate Degree in <span class="font-semibold">Big Data Analytics</span><br />
-    <span class="text-slate-300">Georgian College</span><br />
-    <span class="text-slate-400 text-xs">Aug 2025</span>
-  </p>
-
-  <!-- Edinburgh Business School -->
-  <p class="text-xs md:text-sm text-slate-200 mb-4">
-    Master of Business Administration (MBA)<br />
-    <span class="text-slate-300">Edinburgh Business School, Heriot-Watt University</span><br />
-    <span class="text-slate-400 text-xs">[2023]</span>
-  </p>
-
-  <!-- Existing Bachelor
-  <p class="text-xs md:text-sm text-slate-200">
-    Bachelor of Science in <span class="font-semibold">[Your Degree]</span><br />
-    <span class="text-slate-300">[University Name], [City, Country]</span><br />
-    <span class="text-slate-400 text-xs">Graduated: Month Year</span>
-  </p> -->
-</div>
-
-        <!-- Certifications -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5">
-          <h3 class="text-sm font-semibold text-slate-100 mb-2">Certifications</h3>
-          <ul class="text-xs md:text-sm text-slate-300 space-y-1.5">
-            <li>• Machine Learning Specialization – Coursera / [Institution]</li>
-            <li>• NLP with Deep Learning – [Institution]</li>
-            <li>• Azure Data Scientist Associate – Microsoft</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section class="max-w-6xl mx-auto px-4 py-12 md:py-16 border-t border-slate-800/60">
-      <div class="flex items-center justify-between gap-4 mb-8">
-        <h2 class="text-xl md:text-2xl font-semibold text-slate-50">Achievements & Highlights</h2>
-      </div>
-
-      <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 md:p-6">
-        <ul class="space-y-2 text-xs md:text-sm text-slate-300">
-          <li>• Successfully deployed ML models in production environments for real-world business use cases.</li>
-          <li>• Recognized for excellence in delivering remote ML projects on time and with measurable impact.</li>
-          <li>• Contributed to open-source projects in NLP and ML on GitHub.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Contact / Footer Section -->
-    <section id="contact"
-      class="max-w-6xl mx-auto px-4 pt-12 pb-10 md:pt-16 md:pb-12 border-t border-slate-800/60">
-      <div class="grid md:grid-cols-2 gap-8 items-start">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold text-slate-50 mb-3">Let’s work together</h2>
-          <p class="text-xs md:text-sm text-slate-300 mb-4">
-            I’m open to Data Scientist, Machine Learning Engineer, and NLP-focused roles — remote or on-site in Ontario.
-          </p>
-
-          <div class="space-y-2 text-xs md:text-sm text-slate-300">
-            <p>📍 Ontario, Canada</p>
-            <p>✉️ Email:
-              <a href="mailto:youremail@example.com" class="text-primary hover:underline">
-                 Kemdiwealth@gmail.com
-              </a>
-            </p>
-            <p>📱 Phone: +1 (519) 671-6005</p>
-          </div>
-
-          <div class="flex flex-wrap gap-3 mt-5 text-sm">
-            <a href="www.linkedin.com/in/chinelo-ume-a4485b250" target="_blank"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-700 hover:border-primary hover:text-primary transition">
-              LinkedIn ↗
-            </a>
-            <a href="https://github.com/NeloUme" target="_blank"
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-700 hover:border-primary hover:text-primary transition">
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Simple Contact Form (non-functional) -->
-        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 md:p-6">
-          <p class="text-xs text-slate-400 mb-3">Quick message (front-end only)</p>
-          <form class="space-y-3 text-xs md:text-sm">
-            <div>
-              <label class="block mb-1 text-slate-300">Name</label>
-              <input type="text"
-                class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-slate-100 focus:outline-none focus:border-primary"
-                placeholder="Your name" />
-            </div>
-            <div>
-              <label class="block mb-1 text-slate-300">Email</label>
-              <input type="email"
-                class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-slate-100 focus:outline-none focus:border-primary"
-                placeholder="you@example.com" />
-            </div>
-            <div>
-              <label class="block mb-1 text-slate-300">Message</label>
-              <textarea rows="4"
-                class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-slate-100 focus:outline-none focus:border-primary"
-                placeholder="Tell me about the role or project..."></textarea>
-            </div>
-            <button type="button"
-              class="w-full mt-2 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-primary text-white font-medium hover:bg-indigo-600 transition">
-              Send Message
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <!-- Footer -->
-      <footer class="mt-10 pt-6 border-t border-slate-800 text-[11px] md:text-xs text-slate-500 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-        <p>© <span id="year"></span> Chinelo. All rights reserved.</p>
-        <p>Built with HTML & Tailwind CSS.</p>
-      </footer>
-    </section>
+<body class="bg-white text-slate-900 antialiased">
+  <!-- Background accents -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-56 left-1/2 h-[520px] w-[720px] -translate-x-1/2 rounded-full blur-3xl bg-gradient-to-r from-ink-200/60 via-sky-200/50 to-emerald-100/40"></div>
+    <div class="absolute -bottom-40 right-[-6rem] h-[420px] w-[520px] rounded-full blur-3xl bg-gradient-to-tr from-sky-200/50 via-ink-200/40 to-emerald-100/30"></div>
   </div>
 
+  <!-- Top bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-ink-900 text-white grid place-items-center shadow-crisp">
+          <span class="text-sm font-semibold tracking-tight">CU</span>
+        </div>
+        <div class="leading-tight">
+          <p class="font-semibold">Chinelo Ume</p>
+          <p class="text-xs text-slate-500">AI Engineer • ML / NLP / GenAI</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a class="hover:text-slate-900" href="#about">Positioning</a>
+        <a class="hover:text-slate-900" href="#capabilities">Capabilities</a>
+        <a class="hover:text-slate-900" href="#proof">Proof</a>
+        <a class="hover:text-slate-900" href="#projects">Work</a>
+        <a class="hover:text-slate-900" href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a class="btn btn-secondary hidden sm:inline-flex" href="https://www.linkedin.com/in/chinelo-ume-a4485b250/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn btn-secondary hidden sm:inline-flex" href="https://github.com/NeloUme" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-primary" href="#contact">Engage</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Hero -->
+    <section class="pt-14 sm:pt-16 pb-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm text-slate-700 shadow-soft">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Canadian citizen • Open to U.S. relocation (TN-eligible)
+          </div>
+
+          <h1 class="mt-6 text-4xl sm:text-5xl font-semibold leading-tight tracking-tight">
+            I build <span class="text-transparent bg-clip-text bg-gradient-to-r from-ink-800 via-sky-700 to-emerald-700">production-grade GenAI and NLP systems</span>
+            that ship, scale, and hold up under scrutiny.
+          </h1>
+
+          <p class="mt-5 text-lg leading-relaxed text-slate-700">
+            Not demos. Not prototypes that die in staging.
+            I deliver real workflows: routing, extraction, summarization, evaluation, and deployment—
+            with monitoring, guardrails, and measurable impact.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="#projects">See the work</a>
+            <a class="btn btn-secondary" href="#contact">Talk build</a>
+            <a class="btn btn-secondary" href="https://chineloume.onrender.com" target="_blank" rel="noreferrer">Live site</a>
+          </div>
+
+          <div class="mt-10 grid sm:grid-cols-3 gap-4">
+            <div class="stat">
+              <p class="stat-k">Specialty</p>
+              <p class="stat-v">Unstructured text → decisions</p>
+            </div>
+            <div class="stat">
+              <p class="stat-k">Delivery</p>
+              <p class="stat-v">Data → API → Cloud</p>
+            </div>
+            <div class="stat">
+              <p class="stat-k">Signature</p>
+              <p class="stat-v">Eval + guardrails by default</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operator brief -->
+        <div class="lg:col-span-5">
+          <div class="card p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-semibold">Operator Brief</h2>
+                <p class="mt-1 text-sm text-slate-600">How I show up on day one.</p>
+              </div>
+              <span class="badge">Available</span>
+            </div>
+
+            <div class="mt-6 space-y-3 text-sm">
+              <div class="row">
+                <span class="row-k">Base</span>
+                <span class="row-v">Ontario, Canada</span>
+              </div>
+              <div class="row">
+                <span class="row-k">Mobility</span>
+                <span class="row-v">U.S. relocation (TN)</span>
+              </div>
+              <div class="row">
+                <span class="row-k">Focus</span>
+                <span class="row-v">NLP • GenAI • ML systems</span>
+              </div>
+              <div class="row">
+                <span class="row-k">Email</span>
+                <a class="row-v link" href="mailto:Kemdiwealth@gmail.com">Kemdiwealth@gmail.com</a>
+              </div>
+              <div class="row">
+                <span class="row-k">Phone</span>
+                <a class="row-v link" href="tel:+15196716005">+1 (519) 671-6005</a>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-slate-200">
+              <h3 class="text-sm font-semibold">I’m brought in to</h3>
+              <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc list-inside">
+                <li>Turn messy text into reliable signals and actions</li>
+                <li>Ship LLM features with evaluation and guardrails</li>
+                <li>Deploy services teams can operate (docs, runbooks, monitoring)</li>
+              </ul>
+            </div>
+
+            <div class="mt-7 grid grid-cols-2 gap-3">
+              <a class="btn btn-primary justify-center" href="mailto:Kemdiwealth@gmail.com?subject=Build%20Inquiry%20-%20Chinelo%20Ume">Email</a>
+              <a class="btn btn-secondary justify-center" href="#projects">Work</a>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 bg-white/70 p-4 text-xs text-slate-600 shadow-soft">
+            <p><span class="font-semibold">Note:</span> Add screenshots + metrics to each project card to amplify responses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning -->
+    <section id="about" class="py-12 scroll-mt-24">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl font-semibold">Positioning</h2>
+          <p class="mt-2 text-slate-600">Clear, opinionated, outcome-driven.</p>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="card p-6 sm:p-8">
+            <p class="text-slate-700 leading-relaxed">
+              I engineer AI systems that survive production realities: noisy data, shifting requirements,
+              compliance constraints, and stakeholders who need trust—not hype.
+              My edge is in turning unstructured text into dependable outputs that plug into operational workflows.
+            </p>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4">
+              <div class="tile">
+                <p class="text-sm font-semibold">Principles</p>
+                <p class="mt-2 text-sm text-slate-700">
+                  Measure first. Ship narrow. Iterate fast. Guardrail everything. Make the system operable.
+                </p>
+              </div>
+              <div class="tile">
+                <p class="text-sm font-semibold">What you get</p>
+                <p class="mt-2 text-sm text-slate-700">
+                  Clean interfaces, tested prompts, evaluation harnesses, and deployments teams can actually run.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="chip">Python</span>
+              <span class="chip">NLP</span>
+              <span class="chip">LLM Apps</span>
+              <span class="chip">Evaluation</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">Docker</span>
+              <span class="chip">AWS</span>
+              <span class="chip">Monitoring</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="py-12 scroll-mt-24">
+      <div>
+        <h2 class="text-2xl font-semibold">Capabilities</h2>
+        <p class="mt-2 text-slate-600">What I can build end-to-end.</p>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="card p-6">
+          <h3 class="font-semibold">LLM Systems</h3>
+          <ul class="mt-3 text-sm text-slate-700 space-y-2">
+            <li>Summarization, extraction, routing, assistants</li>
+            <li>Tool use + function calling patterns</li>
+            <li>RAG (when it’s justified)</li>
+            <li>Prompt + policy guardrails</li>
+          </ul>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="font-semibold">Evaluation & Reliability</h3>
+          <ul class="mt-3 text-sm text-slate-700 space-y-2">
+            <li>Offline test sets & rubric scoring</li>
+            <li>Regression checks for prompts/models</li>
+            <li>Hallucination containment tactics</li>
+            <li>Monitoring, error analysis, iteration loops</li>
+          </ul>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="font-semibold">NLP & ML</h3>
+          <ul class="mt-3 text-sm text-slate-700 space-y-2">
+            <li>Intent/sentiment, classification, risk scoring</li>
+            <li>Feature engineering and evaluation</li>
+            <li>Weak supervision + labeling strategies</li>
+            <li>Lightweight MLOps practices</li>
+          </ul>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="font-semibold">APIs & Deployment</h3>
+          <ul class="mt-3 text-sm text-slate-700 space-y-2">
+            <li>FastAPI services and clean interfaces</li>
+            <li>Dockerized deployments</li>
+            <li>AWS EC2/S3 basics done right</li>
+            <li>Runbooks and operational handoff</li>
+          </ul>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="font-semibold">Data Work</h3>
+          <ul class="mt-3 text-sm text-slate-700 space-y-2">
+            <li>Pandas / NumPy</li>
+            <li>SQL for analysis & pipelines</li>
+            <li>Data validation & quality checks</li>
+          </ul>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="font-semibold">Stakeholder Fit</h3>
+          <ul class="mt-3 text-sm text-slate-700 space-y-2">
+            <li>Problem framing and scope control</li>
+            <li>Decision-ready reporting</li>
+            <li>Documentation that gets used</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section id="proof" class="py-12 scroll-mt-24">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl font-semibold">Proof</h2>
+          <p class="mt-2 text-slate-600">Signals of impact without a job timeline.</p>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="kpi">
+              <p class="kpi-k">Operational impact</p>
+              <p class="kpi-v">~40%</p>
+              <p class="kpi-s">Reduction in manual triage via routing + summarization.</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-k">Domains shipped</p>
+              <p class="kpi-v">3</p>
+              <p class="kpi-s">Customer ops, healthcare NLP, ESG analytics workflows.</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-k">Delivery mode</p>
+              <p class="kpi-v">E2E</p>
+              <p class="kpi-s">Data → evaluation → API → deployment + monitoring.</p>
+            </div>
+          </div>
+
+          <div class="mt-4 card p-6 sm:p-8">
+            <h3 class="font-semibold">What “done” looks like</h3>
+            <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc list-inside">
+              <li>Clear objective, constraints, and acceptance criteria</li>
+              <li>Evaluation harness (test set + rubric + regression checks)</li>
+              <li>Guardrails (policy + fallbacks + failure modes documented)</li>
+              <li>Deployment with basic observability and an iteration plan</li>
+            </ul>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="chip">Extraction</span>
+              <span class="chip">Summarization</span>
+              <span class="chip">Routing</span>
+              <span class="chip">RAG</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">AWS</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Monitoring</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="projects" class="py-12 scroll-mt-24">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-semibold">Work</h2>
+          <p class="mt-2 text-slate-600">Strong outcomes. Clean execution. Built to run.</p>
+        </div>
+        <a class="btn btn-secondary hidden sm:inline-flex" href="https://github.com/NeloUme" target="_blank" rel="noreferrer">More on GitHub</a>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <div class="card p-6">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold">Customer Support AI Triage</h3>
+            <span class="pill">Impact: ~40%</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700">
+            Intent + sentiment classification paired with LLM summarization to route tickets, prioritize queues,
+            and shorten time-to-resolution.
+          </p>
+          <ul class="mt-4 text-sm text-slate-700 space-y-2 list-disc list-inside">
+            <li>Designed labels, evaluation, and routing rules for reliability.</li>
+            <li>Deployed as an API service with monitoring and iteration loop.</li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-500">NLP • LLMs • FastAPI • AWS</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold">Healthcare NLP Summarizer</h3>
+            <span class="pill">Structured output</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700">
+            Clinical summarization that produces concise, consistent sections to support faster review and safer handoffs.
+          </p>
+          <ul class="mt-4 text-sm text-slate-700 space-y-2 list-disc list-inside">
+            <li>Guardrails for sensitive content and missing context.</li>
+            <li>Rubric-based evaluation for stability across note types.</li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-500">LLMs • Summarization • Workflow design</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold">ESG Analytics Extractor</h3>
+            <span class="pill">Extraction</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700">
+            Pipeline that extracts ESG metrics and governance signals from semi-structured sustainability reports
+            with validation rules.
+          </p>
+          <ul class="mt-4 text-sm text-slate-700 space-y-2 list-disc list-inside">
+            <li>Schema-first design to reduce ambiguity.</li>
+            <li>Quality checks for drift and formatting changes.</li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-500">NLP • Extraction • Reporting</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold">LLM Assistant (GPT / Gemini)</h3>
+            <span class="pill">Guardrails</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700">
+            Assistant for knowledge retrieval and workflow support with tool use, safety constraints, and evaluative testing.
+          </p>
+          <ul class="mt-4 text-sm text-slate-700 space-y-2 list-disc list-inside">
+            <li>Test harness to prevent regressions.</li>
+            <li>Fallback strategies when confidence is low.</li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-500">Prompting • Evaluation • UX</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-14 scroll-mt-24">
+      <div class="card p-8 sm:p-10">
+        <h2 class="text-2xl font-semibold">Contact</h2>
+        <p class="mt-2 text-slate-700">
+          If you need a production-minded AI engineer—reach out. I respond fast and speak in outcomes.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="mailto:Kemdiwealth@gmail.com?subject=Build%20Inquiry%20-%20Chinelo%20Ume">Email</a>
+          <a class="btn btn-secondary" href="tel:+15196716005">Call</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/chinelo-ume-a4485b250/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/NeloUme" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+
+        <p class="mt-8 text-xs text-slate-500">
+          © <span id="year"></span> Chinelo Ume.
+        </p>
+      </div>
+    </section>
+
+    <footer class="pb-12 text-center text-xs text-slate-500">
+      <p>Built with HTML + Tailwind. Clean, fast, and mobile-first.</p>
+    </footer>
+  </main>
+
   <script>
-    // Set current year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
-
 </html>
